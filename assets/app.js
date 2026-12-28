@@ -124,6 +124,7 @@ form.addEventListener("submit", (e) => {
     return;
   }
   const msg = `Assalomu alaykum! Ismim ${v.ism.trim()}.\nTelefon: ${v.tel.trim()}\nKerak: ${v.xizmat}${v.vazifa.trim() ? `\n${v.vazifa.trim()}` : ""}`;
-  open("https://t.me/navtechuz?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  const link = Object.assign(document.createElement("a"), { href: "https://t.me/navtechuz?text=" + encodeURIComponent(msg), target: "_blank", rel: "noopener" });
+  link.click();
   out.textContent = "Telegram ochildi: u yerda «Yuborish»ni bosing. Ochilmasa, +998 93 437 01 80 ga qo‘ng‘iroq qiling.";
 });
