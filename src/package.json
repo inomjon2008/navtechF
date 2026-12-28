@@ -1,0 +1,7 @@
+{
+  "name": "navtech-3d",
+  "private": true,
+  "description": "assets/logo3d.js shu yerdan yig'iladi: npm install && npm run build",
+  "scripts": { "build": "esbuild logo3d.js --bundle --minify --format=esm --outfile=../assets/logo3d.js" },
+  "devDependencies": { "esbuild": "^0.25.0", "three": "^0.180.0" }
+}
