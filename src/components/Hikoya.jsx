@@ -3,7 +3,7 @@ import { BOLAK, HERO, MOLLAR, son } from "../data.js";
 
 // Bosh sahifa va 3D logo hikoyasi: bitta uzun bo‘lim, ichida ekran joyida turadi
 export default function Hikoya({ phone, setPhone }) {
-  const box = useRef(null), canvas = useRef(null), layers = useRef([]);
+  const box = useRef(null), canvas = useRef(null), zaxira = useRef(null), layers = useRef([]);
   const [ok, setOk] = useState(true);
   useEffect(() => {
     let scene, dead = false;
@@ -12,6 +12,7 @@ export default function Hikoya({ phone, setPhone }) {
       const r = box.current.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
       scene?.joy([0, 5].map((s) => { const e = layers.current[s].firstChild; return layers.current[s].offsetTop + e.offsetTop + e.offsetHeight; }));
       scene?.set(p);
+      if (zaxira.current) zaxira.current.style.opacity = Math.max(0, 1 - Math.min(p * 5, 5 - p * 5) * 3); // 3D ochilmasa, matn ustiga chiqmasin
       layers.current.forEach((el, s) => {
         const d = p * 5 - s, k = Math.max(0, 1 - Math.max(0, Math.abs(d) - (s === 5 && d > 0 ? 9 : .26)) / .2);
         el.style.opacity = k;
@@ -32,7 +33,7 @@ export default function Hikoya({ phone, setPhone }) {
     <section ref={box} id="top" className="relative h-[560svh]">
       <span id="hikoya" className="absolute top-[112svh]" />
       <div className="sticky top-0 h-svh overflow-clip bg-[radial-gradient(60%_45%_at_50%_100%,#ffeadd,transparent)]">
-        {ok ? <canvas ref={canvas} className="absolute inset-0 size-full" role="img" aria-label="navtech logosi 3D ko‘rinishda" /> : <img src="/img/logo.webp" alt="" className="absolute bottom-[8%] left-1/2 h-[40%] -translate-x-1/2" />}
+        {ok ? <canvas ref={canvas} className="absolute inset-0 size-full" role="img" aria-label="navtech logosi 3D ko‘rinishda" /> : <img ref={zaxira} src="/logo.png" alt="" className="absolute bottom-[6%] left-1/2 h-[38%] -translate-x-1/2" />}
 
         <div ref={ref(0)} className="absolute inset-x-0 top-[max(6.5rem,13svh)] text-center">
           <div className="wrap">
