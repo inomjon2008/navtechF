@@ -1,0 +1,38 @@
+@import "tailwindcss";
+@theme {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --color-olov: #ff5a0a;
+  --color-toq: #d94300;
+  --color-kul: #6b6b70;
+  --color-och: #f5f5f7;
+  --breakpoint-xs: 26rem;
+}
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 4rem; -webkit-font-smoothing: antialiased; }
+  body { background: #fff; color: #0b0b0c; overflow-x: clip; font-optical-sizing: auto; letter-spacing: -0.011em; }
+  h1, h2 { font-weight: 650; letter-spacing: -0.05em; line-height: 1.02; text-wrap: balance; }
+  h3 { font-weight: 620; letter-spacing: -0.035em; line-height: 1.12; }
+  button, label { cursor: pointer; }
+  :focus-visible { outline: 3px solid #ff5a0a80; outline-offset: 3px; }
+  ::selection { background: var(--color-olov); color: #fff; }
+}
+@utility wrap { width: min(100% - 2.5rem, 74rem); margin-inline: auto; }
+@utility katta { font-size: clamp(2.35rem, 5.6vw, 5rem); }
+@utility tugma {
+  display: inline-flex; min-height: 3.25rem; align-items: center; justify-content: center; padding-inline: 1.6rem; border-radius: 99rem;
+  font-size: 1.06rem; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; transition: background-color .25s, scale .25s, opacity .25s;
+  &:active { scale: .97; }
+}
+@utility olovli { background: #e04a00; color: #fff; &:hover { background: #0b0b0c; } }
+
+@keyframes kel { from { opacity: 0; transform: translateY(.9rem); } }
+@keyframes osh { from { scale: 0 1; } }
+.kel { animation: kel .6s cubic-bezier(.2,.7,.2,1) both; }
+.osh { animation: osh .9s cubic-bezier(.2,.7,.2,1) both; transform-origin: left; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
+
+.surgich { appearance: none; height: 2rem; background: transparent; cursor: grab; }
+.surgich::-webkit-slider-runnable-track { height: .375rem; border-radius: 9rem; background: linear-gradient(90deg, var(--color-olov) var(--p), #dcdce0 var(--p)); }
+.surgich::-moz-range-track { height: .375rem; border-radius: 9rem; background: linear-gradient(90deg, var(--color-olov) var(--p), #dcdce0 var(--p)); }
+.surgich::-webkit-slider-thumb { appearance: none; margin-top: -.8125rem; width: 2rem; height: 2rem; border-radius: 9rem; background: #fff; box-shadow: 0 0 0 .5px #0002, 0 3px 10px #0003; }
+.surgich::-moz-range-thumb { width: 2rem; height: 2rem; border: 0; border-radius: 9rem; background: #fff; box-shadow: 0 0 0 .5px #0002, 0 3px 10px #0003; }

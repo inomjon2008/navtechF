@@ -1,0 +1,4 @@
+const l = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" };
+export const Check = ({ className = "size-5" }) => <svg viewBox="0 0 24 24" className={className} {...l} strokeWidth="2.6" aria-hidden="true"><path d="m5 12.500 4.700 4.700L19 7.800" /></svg>;
+export const Tel = ({ className = "size-5" }) => <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true"><path d="M6.600 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200c.3-.3.700-.4 1-.2 1.100.4 2.300.6 3.600.6.600 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.400-1 1-1h3.500c.6 0 1 .4 1 1 0 1.200.2 2.400.6 3.600.1.300 0 .7-.2 1z" /></svg>;
+export const Insta = ({ className = "size-5" }) => <svg viewBox="0 0 24 24" className={className} {...l} aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.200" cy="6.800" r="1.100" fill="currentColor" stroke="none" /></svg>;
